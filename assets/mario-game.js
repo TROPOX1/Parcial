@@ -28,9 +28,14 @@ class MarioGame {
         this.gameActive = true;
     }
 
-    // 1. PRELOAD: Carga de Assets
+    // 1. PRELOAD: Carga de Assets (vacío porque crearemos las texturas en create)
     preload() {
-        console.log('Cargando assets del juego Mario...');
+        console.log('Preparando juego Mario...');
+    }
+
+    // 2. CREATE: Construcción del Entorno
+    create() {
+        console.log('Creando escena del juego Mario...');
         
         // Crear gráficos para plataformas (suelo y plataformas flotantes)
         this.make.graphics({ x: 0, y: 0, add: false })
@@ -61,12 +66,7 @@ class MarioGame {
             .fillCircle(8, 8, 8)
             .generateTexture('coin', 16, 16)
             .destroy();
-    }
 
-    // 2. CREATE: Construcción del Entorno
-    create() {
-        console.log('Creando escena del juego Mario...');
-        
         // Crear grupo estático de plataformas
         this.platforms = this.physics.add.staticGroup();
 
